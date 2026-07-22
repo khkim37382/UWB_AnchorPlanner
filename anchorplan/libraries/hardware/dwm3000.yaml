@@ -1,0 +1,28 @@
+# Decawave DWM3000 — Channel 5 (default profile). Values from simulator/link.py.
+# The DW3110 supports two UWB channels; this is CH5. See dwm3000_ch9.yaml for CH9.
+#   CH5 center ≈ 6489.6 MHz (we use the nominal 6.5 GHz to match simulator FREQ_HZ).
+# FCC UWB limit: -41.3 dBm/MHz EIRP; -14.3 dBm total over 500 MHz (same cap on both
+#   channels — the EIRP already includes the antenna's peak gain).
+# Noise floor: kT + 10*log10(500 MHz) + 5 dB NF ≈ -82 dBm.
+# Preamble correlation gain: ~17 dB at 128-symbol preamble, 64 MHz PRF.
+
+id: dwm3000
+display_name: Decawave DWM3000 (Channel 5)
+
+center_frequency_hz: 6.5e9
+bandwidth_hz: 5.0e8
+tx_power_dbm: -14.3
+noise_floor_dbm: -82.0
+processing_gain_db: 17.0
+detection_threshold_snr_db: -5.0
+
+default_anchor_height_m: 3.0
+default_tag_height_m: 1.2
+max_range_m: 50.0
+
+# CH5 co-pol radiation pattern digitized from datasheet Table 10 (near-omni).
+antenna_pattern_id: dwm3000_ch5
+antenna_orientation_default: wall_horizontal
+
+calibration_residual_m: 0.03
+range_sigma_floor_m: 0.05

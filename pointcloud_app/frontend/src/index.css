@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SiteVue AI brand tokens — shared with the blueprint app. */
+:root {
+  --bg: 11 11 12;
+  --surface: 22 22 24;
+  --surface-2: 28 28 31;
+  --elevated: 34 34 38;
+  --border: 39 39 44;
+  --border-strong: 56 56 62;
+
+  --fg: 242 241 239;
+  --fg-muted: 158 158 163;
+  --fg-subtle: 144 144 150;
+
+  --gold: 253 175 7;
+  --gold-hover: 230 158 0;
+  --sky: 90 150 240;
+
+  --success: 60 200 130;
+  --warning: 245 165 36;
+  --danger: 240 90 84;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--gold));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: rgb(var(--gold) / 0.25);
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-strong));
+    border-radius: 8px;
+    border: 2px solid rgb(var(--bg));
+  }
+}
+
+@layer components {
+  .overline {
+    @apply font-mono text-[11px] font-medium uppercase tracking-overline text-fg-subtle;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,37 @@
+# ---- Secrets / environment ----
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ---- Node / frontend build ----
+node_modules/
+dist/
+*.tsbuildinfo
+
+# ---- Logs ----
+*.log
+.train_stdout.log
+
+# ---- OS / editor cruft ----
+.DS_Store
+Thumbs.db
+*.swp
+
+# ---- Generated app output / runtime data ----
+denoise_app/out/
+denoise_out/
+web_projects/*
+!web_projects/.gitkeep

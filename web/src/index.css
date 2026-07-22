@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ───────────────────────── design tokens ─────────────────────────────
+   SiteVue AI brand: gold #FDAF07 accent on a deep neutral dark ramp.
+   Channels (space-separated RGB) so Tailwind alpha modifiers work. */
+:root {
+  --bg: 11 11 12;
+  --surface: 22 22 24;
+  --surface-2: 28 28 31;
+  --elevated: 34 34 38;
+  --border: 39 39 44;
+  --border-strong: 56 56 62;
+
+  --fg: 242 241 239;
+  --fg-muted: 158 158 163;
+  /* 144/144/150 → 5.7:1 on surface, 6.2:1 on bg (WCAG AA for small text). */
+  --fg-subtle: 144 144 150;
+
+  --gold: 253 175 7;
+  --gold-hover: 230 158 0;
+  --sky: 90 150 240;
+
+  --success: 60 200 130;
+  --warning: 245 165 36;
+  --danger: 240 90 84;
+}
+
+@layer base {
+  * {
+    border-color: rgb(var(--border));
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    /* Atmosphere: faint blueprint grid + a single restrained gold glow.
+       Low opacity so it reads as texture, never decoration. */
+    background-image:
+      radial-gradient(
+        900px 600px at 12% -8%,
+        rgb(var(--gold) / 0.06),
+        transparent 60%
+      ),
+      linear-gradient(to right, rgb(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 100% 100%, 64px 64px, 64px 64px;
+    background-attachment: fixed;
+  }
+
+  /* Visible, branded focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid rgb(var(--gold));
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgb(var(--gold) / 0.25);
+  }
+
+  /* Slim, dark scrollbars to match the console aesthetic. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-strong));
+    border-radius: 8px;
+    border: 2px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--fg-subtle));
+  }
+}
+
+@layer components {
+  /* Monospace overline label used across section headers. */
+  .overline {
+    @apply font-mono text-[11px] font-medium uppercase tracking-overline text-fg-subtle;
+  }
+  /* Hairline tick-ruler motif — the recurring "instrument" detail. */
+  .tick-rule {
+    height: 6px;
+    background-image: repeating-linear-gradient(
+      to right,
+      rgb(var(--border-strong)) 0 1px,
+      transparent 1px 8px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

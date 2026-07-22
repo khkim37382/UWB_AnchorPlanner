@@ -1,0 +1,11 @@
+# SiteVue AI brand theme (Brand Kit v1.0, June 2026).
+# Gold #FDAF07 on black #111111 / charcoal #262626. Inter is loaded via
+# anchorplan/app/theme.py (Streamlit 1.35 config only supports generic
+# font families here).
+[theme]
+base = "dark"
+primaryColor = "#FDAF07"
+backgroundColor = "#111111"
+secondaryBackgroundColor = "#262626"
+textColor = "#FFFFFF"
+font = "sans serif"

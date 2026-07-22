@@ -1,0 +1,31 @@
+# Decawave DWM3000 — Channel 9. Companion to dwm3000.yaml (CH5).
+# The DW3110 supports two UWB channels; this is CH9.
+#   CH9 center ≈ 7987.2 MHz (we use the nominal 8.0 GHz, mirroring the CH5 profile).
+# Differences vs CH5:
+#   - center_frequency_hz: 8.0 GHz → ~1.8 dB more free-space path loss than CH5
+#     (20·log10(8.0/6.5)), so shorter SNR-limited range for the same anchor count.
+#   - antenna_pattern_id: dwm3000_ch9 → lobier azimuth (deep notch near the
+#     board 0°/180° axis) and sharper elevation nulls than CH5.
+# Everything else matches CH5: the -41.3 dBm/MHz EIRP cap (-14.3 dBm over 500 MHz),
+# noise floor, and processing gain are the same on both channels.
+
+id: dwm3000_ch9
+display_name: Decawave DWM3000 (Channel 9)
+
+center_frequency_hz: 8.0e9
+bandwidth_hz: 5.0e8
+tx_power_dbm: -14.3
+noise_floor_dbm: -82.0
+processing_gain_db: 17.0
+detection_threshold_snr_db: -5.0
+
+default_anchor_height_m: 3.0
+default_tag_height_m: 1.2
+max_range_m: 50.0
+
+# CH9 co-pol radiation pattern digitized from datasheet Table 11 (lobed).
+antenna_pattern_id: dwm3000_ch9
+antenna_orientation_default: wall_horizontal
+
+calibration_residual_m: 0.03
+range_sigma_floor_m: 0.05

@@ -1,0 +1,60 @@
+# Material library — seeded from simulator/environment.py and
+# ITU-R P.2040 indoor propagation tables at ~6.5 GHz UWB.
+# Edit in-app per project; refine against measurements when available.
+
+schema_version: 1
+
+materials:
+  - id: drywall
+    display_name: Drywall
+    nlos_excess_loss_db: 5.0
+    reflection_coeff: 0.30
+    blocks_los: false
+    reflection_risk: low
+    nlos_bias_mean_m: 0.08
+    nlos_bias_sigma_m: 0.05
+
+  - id: wood
+    display_name: Wood
+    nlos_excess_loss_db: 8.0
+    reflection_coeff: 0.40
+    blocks_los: false
+    reflection_risk: low
+    nlos_bias_mean_m: 0.12
+    nlos_bias_sigma_m: 0.07
+
+  - id: glass
+    display_name: Glass
+    nlos_excess_loss_db: 2.0
+    reflection_coeff: 0.20
+    blocks_los: false
+    reflection_risk: low
+    nlos_bias_mean_m: 0.04
+    nlos_bias_sigma_m: 0.03
+
+  - id: concrete
+    display_name: Concrete (poured)
+    nlos_excess_loss_db: 20.0
+    reflection_coeff: 0.50
+    blocks_los: true
+    reflection_risk: high
+    nlos_bias_mean_m: 0.30
+    nlos_bias_sigma_m: 0.20
+
+  - id: metal
+    display_name: Metal (sheet / racking)
+    nlos_excess_loss_db: 40.0
+    reflection_coeff: 0.95
+    blocks_los: true
+    reflection_risk: high
+    nlos_bias_mean_m: 0.50
+    nlos_bias_sigma_m: 0.30
+
+  - id: default
+    display_name: Default (drywall-equivalent)
+    nlos_excess_loss_db: 5.0
+    reflection_coeff: 0.30
+    blocks_los: false
+    reflection_risk: low
+    nlos_bias_mean_m: 0.08
+    nlos_bias_sigma_m: 0.05
